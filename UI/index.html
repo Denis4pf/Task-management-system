@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager • Fancy UI</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+
+  <header class="shell header glass">
+    <div class="brand">
+      <div class="logo"></div>
+      <div class="title-wrap">
+        <h1>Task Manager</h1>
+        <p class="subtitle">Client-ready, elegant front-end</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="new" class="btn primary">＋ New Task</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="toolbar glass">
+      <div class="field">
+        <label>Search</label>
+        <input id="search" class="input" placeholder="Type to filter by title…"/>
+      </div>
+      <div class="field">
+        <label>Status</label>
+        <div class="seg">
+          <button class="seg-btn active" data-status="all">All</button>
+          <button class="seg-btn" data-status="pending">Pending</button>
+          <button class="seg-btn" data-status="completed">Completed</button>
+        </div>
+      </div>
+      <div class="field grow">
+        <label>API Base</label>
+        <input id="apiBase" class="input" value="http://localhost:8080/api/v1" />
+      </div>
+      <div class="field">
+        <label>&nbsp;</label>
+        <button id="refresh" class="btn">Refresh</button>
+      </div>
+    </section>
+
+    <section class="grid" id="list"></section>
+
+    <section class="pager glass">
+      <div class="info" id="pageInfo">Page 1</div>
+      <div class="controls">
+        <button id="prev" class="btn">Prev</button>
+        <button id="next" class="btn">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Saved</div>
+
+  <div id="modal" class="modal">
+    <div class="panel glass">
+      <div class="panel-head">
+        <h2 id="modalTitle">New Task</h2>
+        <button id="close" class="icon-btn" aria-label="Close">&times;</button>
+      </div>
+      <form id="form">
+        <div class="row two">
+          <div class="col">
+            <label>Title</label>
+            <input id="title" class="input" required placeholder="e.g., Prepare CX deck">
+          </div>
+          <div class="col">
+            <label>Status</label>
+            <select id="status" class="input">
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <label>Description</label>
+          <textarea id="desc" class="input" rows="4" placeholder="Optional details"></textarea>
+        </div>
+        <div class="row">
+          <label>Due (local time)</label>
+          <input id="due" type="datetime-local" class="input" required>
+        </div>
+        <div class="panel-actions">
+          <button type="button" id="cancel" class="btn">Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="shell footer glass">
+    <div>© <span id="year"></span> Fancy UI • Vanilla HTML/CSS/JS</div>
+    <div class="legend">
+      <span class="chip ok">Completed</span>
+      <span class="chip warn">Due soon</span>
+      <span class="chip bad">Overdue</span>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

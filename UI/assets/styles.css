@@ -1,0 +1,324 @@
+:root {
+  --bg: #050914;
+  --fg: #e5e7eb;
+  --muted: #9aa3b2;
+  --b1: rgba(255, 255, 255, 0.1);
+  --b2: rgba(255, 255, 255, 0.15);
+  --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 800px at 10% 10%, #0e1529 0%, #070c1a 55%, #050914 100%);
+  color: var(--fg);
+  font-family: Inter, ui-sans-serif, system-ui, Segoe UI, Roboto, Ubuntu;
+  line-height: 1.5;
+}
+
+/* Background Orbs */
+.bg-orb {
+  position: fixed;
+  filter: blur(60px);
+  opacity: 0.6;
+  z-index: -1;
+}
+.orb-a {
+  width: 420px;
+  height: 420px;
+  left: -120px;
+  top: -120px;
+  background: radial-gradient(circle at 30% 30%, #7c5cff, transparent 70%);
+}
+.orb-b {
+  width: 520px;
+  height: 520px;
+  right: -160px;
+  bottom: -160px;
+  background: radial-gradient(circle at 70% 70%, #00d4ff, transparent 70%);
+}
+
+/* Layout */
+.shell {
+  max-width: 1100px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--b1);
+}
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: conic-gradient(from 180deg, #06b6d4, #3b82f6, #06b6d4);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.35);
+}
+.title-wrap h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.subtitle {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow);
+}
+
+/* Toolbar */
+.toolbar {
+  display: grid;
+  grid-template-columns: 240px 200px 1fr 120px;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--b1);
+  margin: 16px 0;
+}
+.field label {
+  display: block;
+  margin: 0 0 6px 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--b2);
+  background: rgba(10, 16, 34, 0.9);
+  color: var(--fg);
+  outline: none;
+}
+.input:focus {
+  border-color: #7c5cff;
+  box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.3);
+}
+
+/* Segmented Buttons */
+.seg {
+  display: flex;
+  border-radius: 10px;
+  border: 1px solid var(--b2);
+  overflow: hidden;
+}
+.seg-btn {
+  flex: 1;
+  padding: 10px 12px;
+  background: transparent;
+  color: var(--fg);
+  border: none;
+  cursor: pointer;
+}
+.seg-btn.active {
+  background: linear-gradient(180deg, #1b2545, #121a33);
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--b2);
+  background: linear-gradient(180deg, #151c38, #0f1733);
+  color: var(--fg);
+  cursor: pointer;
+  transition: 0.15s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn.primary {
+  border-color: rgba(124, 92, 255, 0.5);
+  background: linear-gradient(180deg, #7c5cff, #5b43d1);
+}
+.btn.bad {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: linear-gradient(180deg, #ef4444, #991b1b);
+  color: #fff;
+}
+
+/* Grid + Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+.card {
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--b1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03));
+}
+.card h3 {
+  margin: 0 0 6px 0;
+  font-size: 18px;
+}
+.card-body {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* Chips (status) */
+.chip {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #111a35;
+  border: 1px solid var(--b1);
+  font-size: 12px;
+}
+.chip.ok {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #bbf7d0;
+}
+.chip.warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  color: #fde68a;
+}
+.chip.bad {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+}
+
+/* Pager */
+.pager {
+  margin: 16px 0;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--b1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.info {
+  color: #9aa3b2;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 14px;
+  background: #0c132a;
+  border: 1px solid var(--b2);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: 0.2s;
+  z-index: 999;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.toast.ok {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #34d399;
+}
+.toast.bad {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 4, 10, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+.panel {
+  width: 100%;
+  max-width: 640px;
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--b1);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.icon-btn {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+/* Form */
+.row {
+  margin-bottom: 12px;
+}
+.row.two {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .row.two {
+    grid-template-columns: 1fr;
+  }
+}
+.panel-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* Footer */
+.footer {
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--b1);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+.legend {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

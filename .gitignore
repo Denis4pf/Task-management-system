@@ -1,0 +1,11 @@
+# Binaries
+bin/
+*.exe
+
+# Env
+.env
+
+# Go
+vendor/
+*.test
+coverage.out
